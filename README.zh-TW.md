@@ -12,6 +12,8 @@
 [![GitHub Stars](https://img.shields.io/github/stars/wajason/twitch-streak-radar?style=for-the-badge&color=9147FF)](https://github.com/wajason/twitch-streak-radar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/wajason/twitch-streak-radar?style=for-the-badge&color=6441A5)](https://github.com/wajason/twitch-streak-radar/network/members)
 [![GitHub Downloads](https://img.shields.io/github/downloads/wajason/twitch-streak-radar/total?style=for-the-badge&color=00DB84)](https://github.com/wajason/twitch-streak-radar/releases)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20%E7%B7%9A%E4%B8%8A%E5%95%86%E5%BA%97-%E5%AF%A9%E6%A0%B8%E4%B8%AD-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge%20%E9%99%84%E5%8A%A0%E5%85%83%E4%BB%B6-%E5%AF%A9%E6%A0%B8%E4%B8%AD-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Zero Telemetry](https://img.shields.io/badge/Zero%20Telemetry-100%25%20%E6%9C%AC%E6%A9%9F-00DB84?style=for-the-badge)](PRIVACY.md)
 
@@ -53,6 +55,12 @@
 ## 🚀 安裝方式（Chrome / Edge / Brave / Arc / Opera 通用）
 
 支援所有 **Chromium 核心桌面瀏覽器**：
+
+### 方式一：官方擴充功能商店一鍵安裝（已提交審核中）
+- **Chrome 線上應用程式商店**（適用 Chrome / Brave / Arc / Opera）：[前往安裝 Twitch Streak Radar](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
+- **Microsoft Edge 附加元件商店**：[前往安裝 Twitch Streak Radar](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
+
+### 方式二：手動載入未封裝項目（30 秒立即使用）
 1. 下載或 Clone 本專案至本機資料夾：
    ```bash
    git clone https://github.com/wajason/twitch-streak-radar.git

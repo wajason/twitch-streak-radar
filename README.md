@@ -12,6 +12,8 @@
 [![GitHub Stars](https://img.shields.io/github/stars/wajason/twitch-streak-radar?style=for-the-badge&color=9147FF)](https://github.com/wajason/twitch-streak-radar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/wajason/twitch-streak-radar?style=for-the-badge&color=6441A5)](https://github.com/wajason/twitch-streak-radar/network/members)
 [![GitHub Downloads](https://img.shields.io/github/downloads/wajason/twitch-streak-radar/total?style=for-the-badge&color=00DB84)](https://github.com/wajason/twitch-streak-radar/releases)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20(In%20Review)-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
+[![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install%20(In%20Review)-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Zero Telemetry](https://img.shields.io/badge/Telemetry-Zero%20Servers-00DB84?style=for-the-badge)](PRIVACY.md)
 
@@ -54,7 +56,11 @@ If you follow **dozens of Twitch streamers** (including irregular broadcasters w
 
 Works natively on **all Chromium-based browsers** (Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, Arc).
 
-### Load Unpacked (30 Seconds)
+### Option 1: Official Extension Stores *(Submitted — Under Store Review)*
+- **Chrome Web Store** *(Chrome / Brave / Arc / Opera)*: [Install Twitch Streak Radar](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
+- **Microsoft Edge Add-ons**: [Install Twitch Streak Radar](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
+
+### Option 2: Load Unpacked (Developer Mode — Available Right Now in 30 Seconds)
 1. Clone or download this repository as a ZIP and extract it:
    ```bash
    git clone https://github.com/wajason/twitch-streak-radar.git
