@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twitch Streak Radar — 連續觀看戰情室</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="../icons/icon48.png" alt="Logo" class="brand-icon" />
+        <div class="brand-text">
+          <h1>Twitch Streak Radar</h1>
+          <div class="subline" id="accountStatus">正在讀取登入狀態...</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnFullScan" class="btn btn-primary" title="掃描全部追隨頻道＋Chrome 90 天瀏覽紀錄中的未追隨頻道">
+          🔍 全掃描（含未追隨）
+        </button>
+        <button id="btnQuickRefresh" class="btn btn-secondary" title="快速更新開台中與已收錄頻道的最新狀態（含手機觀看同步）">
+          🔄 快速刷新
+        </button>
+        <button id="btnToggleAddManual" class="btn btn-secondary" title="批次貼上僅用手機看過的未追隨頻道帳號或網址">
+          ➕ 補登未追隨
+        </button>
+        <button id="btnOpenTab" class="btn btn-ghost" title="在獨立全螢幕分頁開啟儀表板">
+          ↗ 全螢幕
+        </button>
+        <button id="btnToggleLang" class="btn btn-ghost" title="Switch Language / 切換語言">
+          🌐 EN
+        </button>
+        <button id="btnToggleSettings" class="btn btn-ghost" title="設定與連線診斷">
+          ⚙️
+        </button>
+      </div>
+    </header>
+
+    <!-- 批次補登未追隨頻道面板（專門補足只用手機 App 看過的未追隨台） -->
+    <section id="manualAddPanel" class="settings-panel hidden">
+      <div class="manual-add-wrap">
+        <h3>➕ 補登未追隨頻道（批次支援）</h3>
+        <p class="manual-hint">
+          電腦 Chrome 看過的未追隨頻道按「🔍 全掃描」或直接打開分頁就會自動收錄；若有些未追隨頻道<strong>只在手機 App 看過</strong>，直接貼上帳號或網址（用空白、換行或逗號分隔），貼一次即永久自動追蹤。
+        </p>
+        <textarea
+          id="manualAddInput"
+          class="manual-textarea"
+          rows="3"
+          placeholder="例如：&#10;kaicenat&#10;https://www.twitch.tv/caedrel&#10;streamer_a, streamer_b"
+        ></textarea>
+        <div class="setting-actions">
+          <button id="btnSubmitManualAdd" class="btn btn-primary btn-sm">查詢並加入追蹤</button>
+          <button id="btnCancelManualAdd" class="btn btn-ghost btn-sm">關閉</button>
+          <span id="manualAddStatus" class="manual-status"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 掃描進度條 -->
+    <div id="progressBarWrap" class="progress-wrap hidden">
+      <div class="progress-info">
+        <span id="progressText">準備掃描中...</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- 錯誤提示 -->
+    <div id="errorBanner" class="error-banner hidden">
+      <span id="errorText"></span>
+      <button id="btnDismissError" class="btn-icon-sm">✕</button>
+    </div>
+
+    <!-- 4 大核心 KPI 卡片 -->
+    <section class="kpi-grid">
+      <button class="kpi-card kpi-rescue" data-filter="rescue">
+        <div class="kpi-label">🔴 24h 急救中</div>
+        <div class="kpi-value" id="kpiRescue">0</div>
+      </button>
+      <button class="kpi-card kpi-uncredited" data-filter="uncredited">
+        <div class="kpi-label">🟠 開台未入帳</div>
+        <div class="kpi-value" id="kpiUncredited">0</div>
+      </button>
+      <button class="kpi-card kpi-credited" data-filter="credited">
+        <div class="kpi-label">🟢 本場已入帳</div>
+        <div class="kpi-value" id="kpiCredited">0</div>
+      </button>
+      <button class="kpi-card kpi-total" data-filter="all">
+        <div class="kpi-label">🔥 總計累積台數</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </button>
+    </section>
+
+    <!-- 搜尋、篩選、排序工具列 -->
+    <section class="toolbar">
+      <input
+        id="searchInput"
+        type="search"
+        class="search-input"
+        placeholder="搜尋主播名稱、帳號或遊戲分類..."
+      />
+      <div class="filter-tabs" id="filterTabs">
+        <button class="tab active" data-filter="all">全部</button>
+        <button class="tab" data-filter="rescue">🔴 急救</button>
+        <button class="tab" data-filter="uncredited">🟠 未入帳</button>
+        <button class="tab" data-filter="credited">🟢 已入帳</button>
+        <button class="tab" data-filter="offline">⚪ 離線</button>
+        <button class="tab" data-filter="subscribed">⭐ 已訂閱</button>
+        <button class="tab" data-filter="unfollowed">👻 未追隨</button>
+        <button class="tab" data-filter="pinned">📌 置頂</button>
+        <button class="tab" data-filter="hidden">🚫 已隱藏</button>
+      </div>
+      <select id="sortSelect" class="sort-select" title="排序方式">
+        <option value="smart">排序：急迫度 + 場數高→低</option>
+        <option value="streak_desc">排序：連續場數 高→低</option>
+        <option value="points_desc">排序：忠誠點數 高→低</option>
+        <option value="achieved_desc">排序：最近入帳 新→舊</option>
+        <option value="achieved_asc">排序：最久未入帳 舊→新</option>
+      </select>
+    </section>
+
+    <!-- 設定與診斷抽屜 -->
+    <section id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-grid">
+        <div class="setting-group">
+          <h3>通知與自動同步</h3>
+          <label class="setting-row">
+            <span>背景自動刷新頻率（分鐘）</span>
+            <input id="setPollMin" type="number" min="1" max="60" value="3" />
+          </label>
+          <label class="setting-row">
+            <span>啟用 24h 補救倒數桌面告警（6h / 2h / 30m）</span>
+            <input id="setRescueAlerts" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>啟用高場數／置頂主播開台提醒</span>
+            <input id="setLiveAlerts" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>開台提醒最低場數門檻</span>
+            <input id="setLiveMinStreak" type="number" min="1" max="500" value="5" />
+          </label>
+          <label class="setting-row">
+            <span>全掃描回溯 Chrome 瀏覽紀錄天數（找未追隨台）</span>
+            <input id="setHistoryDays" type="number" min="7" max="365" value="90" />
+          </label>
+          <h3 style="margin-top: 10px;">版面顯示模組（可依喜好開關）</h3>
+          <label class="setting-row">
+            <span>💰 顯示忠誠點數餘額 &amp; 全站總點數</span>
+            <input id="setShowPoints" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>⭐ 顯示訂閱徽章（T1 / T2 / T3 / Prime）</span>
+            <input id="setShowSub" type="checkbox" checked />
+          </label>
+          <label class="setting-row">
+            <span>📅 顯示追隨資歷（已追隨多久）</span>
+            <input id="setShowFollowAge" type="checkbox" />
+          </label>
+          <div class="setting-actions">
+            <button id="btnSaveSettings" class="btn btn-primary btn-sm">儲存設定</button>
+            <button id="btnGrantHistory" class="btn btn-secondary btn-sm">🔓 授權瀏覽紀錄權限</button>
+            <button id="btnExportPrefs" class="btn btn-secondary btn-sm">匯出置頂/隱藏備份</button>
+            <button id="btnImportPrefs" class="btn btn-secondary btn-sm">匯入備份</button>
+            <input id="importFileInput" type="file" accept=".json" class="hidden" />
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <h3>連線診斷與同步紀錄</h3>
+          <div class="diag-meta" id="diagMeta">尚無資料</div>
+          <div class="diag-log" id="diagLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 主內容區 -->
+    <main id="mainContent" class="main-content">
+      <!-- 由 dashboard.js 動態渲染四象限清單或首次掃描引導 -->
+    </main>
+
+    <footer class="footer">
+      <span id="footerSyncInfo">尚未掃描</span>
+      <span>資料直連 Twitch 伺服器，手機 App / 網頁看台皆會自動同步</span>
+    </footer>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
