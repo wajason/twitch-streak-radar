@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Twitch Streak Radar",
-  "version": "1.1.1",
-  "description": "Cross-channel Twitch Watch Streak dashboard with live credit detection, 24h rescue countdown alerts, channel points, and mobile sync. 100% local & privacy-first.",
+  "version": "1.1.2",
+  "description": "Cross-channel Twitch Watch Streak dashboard with live credit status, 24h rescue countdowns, channel points, and mobile sync.",
   "permissions": [
     "cookies",
     "storage",
