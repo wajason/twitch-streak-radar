@@ -133,6 +133,16 @@ To uphold our **Zero-Telemetry** promise, this extension intentionally embeds **
 
 PRs, issues, and feature ideas are very welcome! If this tool saved your Watch Streak, please drop a ⭐ **Star** so more Twitch viewers can find it!
 
+## 📈 Star History
+
+<a href="https://star-history.com/#wajason/twitch-streak-radar&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date" />
+ </picture>
+</a>
+
 ## 📄 License
 
 [MIT License](LICENSE) · Independent community project, not affiliated with Twitch Interactive, Inc.

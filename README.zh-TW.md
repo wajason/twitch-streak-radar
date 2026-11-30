@@ -118,6 +118,16 @@
 - **版本更新後異常**：請到 `chrome://extensions/` 按本擴充功能的 **「🔄 重新載入」** 按鈕，並可打開 ⚙️「連線診斷」查看詳細日誌回報 Issue。
 </details>
 
+## 📈 Star History
+
+<a href="https://star-history.com/#wajason/twitch-streak-radar&Date">
+ <picture>
+   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date&theme=dark" />
+   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date" />
+   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=wajason/twitch-streak-radar&type=Date" />
+ </picture>
+</a>
+
 ---
 
 ## 📄 授權條款
