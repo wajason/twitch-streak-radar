@@ -56,7 +56,7 @@ If you follow **dozens of Twitch streamers** (including irregular broadcasters w
 
 Works natively on **all Chromium-based browsers** (Google Chrome, Microsoft Edge, Brave, Opera, Vivaldi, Arc).
 
-### Option 1: Official Extension Stores *(Submitted — Under Store Review)*
+### Option 1: Official Extension Stores *(Live Now — 1-Click Install!)*
 - **Chrome Web Store** *(Chrome / Brave / Arc / Opera)*: [Install Twitch Streak Radar](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
 - **Microsoft Edge Add-ons**: [Install Twitch Streak Radar](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
 

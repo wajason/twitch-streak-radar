@@ -56,7 +56,7 @@
 
 支援所有 **Chromium 核心桌面瀏覽器**：
 
-### 方式一：官方擴充功能商店一鍵安裝（已提交審核中）
+### 方式一：官方擴充功能商店一鍵安裝（✅ 已正式上架！）
 - **Chrome 線上應用程式商店**（適用 Chrome / Brave / Arc / Opera）：[前往安裝 Twitch Streak Radar](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
 - **Microsoft Edge 附加元件商店**：[前往安裝 Twitch Streak Radar](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
 
