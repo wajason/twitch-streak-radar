@@ -12,8 +12,8 @@
 [![GitHub Stars](https://img.shields.io/github/stars/wajason/twitch-streak-radar?style=for-the-badge&color=9147FF)](https://github.com/wajason/twitch-streak-radar/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/wajason/twitch-streak-radar?style=for-the-badge&color=6441A5)](https://github.com/wajason/twitch-streak-radar/network/members)
 [![GitHub Downloads](https://img.shields.io/github/downloads/wajason/twitch-streak-radar/total?style=for-the-badge&color=00DB84)](https://github.com/wajason/twitch-streak-radar/releases)
-[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20(In%20Review)-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
-[![Microsoft Edge Add-ons](https://img.shields.io/badge/Edge%20Add--ons-Install%20(In%20Review)-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white)](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
+[![Chrome Web Store Users](https://img.shields.io/chrome-web-store/users/gfohggklbhljhpmgcafgdhjfidacnnlb?style=for-the-badge&logo=googlechrome&logoColor=white&label=Chrome%20Users&color=4285F4)](https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb)
+[![Microsoft Edge Add-ons Users](https://img.shields.io/badge/dynamic/json?style=for-the-badge&logo=microsoftedge&logoColor=white&color=0078D7&label=Edge%20Users&query=%24.activeInstallCount&url=https%3A%2F%2Fmicrosoftedge.microsoft.com%2Faddons%2Fgetproductdetailsbycrxid%2Ffdnakjjldhmpadjmholhkeilngfnjjhf)](https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 [![Zero Telemetry](https://img.shields.io/badge/Telemetry-Zero%20Servers-00DB84?style=for-the-badge)](PRIVACY.md)
 
