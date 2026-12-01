@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Twitch 視聴ストリーク管理 — Streak Radar",
+    "description": "日本語ストア名"
+  },
+  "extDescription": {
+    "message": "Twitchの視聴ストリークを一括管理。配信中の加算判定、24時間復旧カウントダウン通知、チャンネルポイント確認、スマホ同期に対応。",
+    "description": "日本語ストア説明"
+  },
+  "actionTitle": {
+    "message": "Twitch Streak Radar ダッシュボードを開く",
+    "description": "ツールバーボタンのヒント"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Twitch Watch Streak Tracker — Streak Radar",
+    "description": "Extension name optimized for Twitch Watch Streak search"
+  },
+  "extDescription": {
+    "message": "Cross-channel Twitch Watch Streak tracker with live credit status, 24h rescue countdowns, channel points, and mobile sync.",
+    "description": "Extension short description (max 132 chars)"
+  },
+  "actionTitle": {
+    "message": "Open Twitch Streak Radar Dashboard",
+    "description": "Toolbar action tooltip"
+  }
+}

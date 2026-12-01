@@ -47,7 +47,7 @@ If you follow **dozens of Twitch streamers** (including irregular broadcasters w
 | 🔍 **Zero Manual Entry (Followed + Unfollowed)** | One-click **Full Scan** discovers all followed channels (including offline/irregular streamers) + optionally scans Chrome browsing history & visited tabs to catch **unfollowed channels** automatically. |
 | 📱 **Automatic Mobile App Sync** | Watch on iOS/Android Twitch App anywhere on 5G/Wi-Fi? Progress lives on Twitch's servers, so your desktop dashboard syncs automatically next time it refreshes. |
 | 🧩 **Modular Toggles (Zero Clutter)** | Toggle **💰 Channel Points Balance & Total Portfolio**, **⭐ Subscription Badges (`T1/T2/T3/Prime`)**, and **📅 Follow Age** on/off anytime in Settings. |
-| 🌐 **Instant Bilingual UI (EN / 繁體中文)** | One-click language switch right in the top bar. |
+| 🌐 **Trilingual UI (EN / 繁體中文 / 日本語)** | Auto-detects browser language with one-click switching right in the top bar. |
 | 🛡️ **100% Local & Auditable** | Pure readable Manifest V3 ES Modules — **zero obfuscation, zero backend servers, zero telemetry, zero auto-botting**. |
 
 ---

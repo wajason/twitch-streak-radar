@@ -1,0 +1,14 @@
+{
+  "extName": {
+    "message": "Twitch 連續觀看紀錄儀表板 — Streak Radar",
+    "description": "繁體中文商店名稱"
+  },
+  "extDescription": {
+    "message": "跨頻道追蹤 Twitch 連續觀看紀錄，即時判斷本場是否已入帳、24小時補救倒數告警、忠誠點數統計，完整支援手機觀看同步。",
+    "description": "繁體中文商店簡短說明"
+  },
+  "actionTitle": {
+    "message": "開啟 Twitch Streak Radar 連續觀看儀表板",
+    "description": "工具列按鈕提示"
+  }
+}

@@ -654,3 +654,17 @@ html, body {
   font-size: 11px;
   color: var(--text-muted);
 }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.footer a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+.footer a:hover {
+  text-decoration: underline;
+  color: #e9d5ff;
+}

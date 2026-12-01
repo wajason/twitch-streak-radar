@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Twitch Streak Radar",
-  "version": "1.1.2",
-  "description": "Cross-channel Twitch Watch Streak dashboard with live credit status, 24h rescue countdowns, channel points, and mobile sync.",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "version": "1.2.0",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "cookies",
     "storage",
@@ -24,7 +25,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "開啟 Twitch Streak Radar 儀表板",
+    "default_title": "__MSG_actionTitle__",
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png",

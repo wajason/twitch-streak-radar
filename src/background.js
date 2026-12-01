@@ -11,6 +11,17 @@ import {
 } from './gql.js';
 
 const ALARM_REFRESH = 'twitch_streak_radar_refresh';
+function detectDefaultLanguage() {
+  try {
+    const uiLang = (chrome.i18n?.getUILanguage?.() || '').toLowerCase();
+    if (uiLang.startsWith('zh')) return 'zh-TW';
+    if (uiLang.startsWith('ja')) return 'ja';
+  } catch {
+    // ignore
+  }
+  return 'en';
+}
+
 const DEFAULT_SETTINGS = {
   pollIntervalMin: 3,
   enableRescueAlerts: true,
@@ -20,7 +31,7 @@ const DEFAULT_SETTINGS = {
   showChannelPoints: true,
   showSubBadge: true,
   showFollowAge: false,
-  language: 'zh-TW',
+  language: detectDefaultLanguage(),
 };
 
 let isScanning = false;

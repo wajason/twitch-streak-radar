@@ -42,6 +42,7 @@ const I18N = {
     },
     unitChannels: '台',
     footerRight: '100% 本機直連 Twitch，手機 App / 網頁看台自動同步，絕不上傳資料',
+    footerRate: '⭐ 給個好評支持',
     notScanned: '尚未掃描',
     historyGranted: '✓ 已授權瀏覽紀錄掃描',
     historyGrantBtn: '🔓 授權瀏覽紀錄（找未追隨台）',
@@ -51,7 +52,7 @@ const I18N = {
     btnQuickRefresh: '🔄 Refresh',
     btnAddManual: '➕ Add Unfollowed',
     btnOpenTab: '↗ Full Tab',
-    btnLangToggle: '🌐 繁中',
+    btnLangToggle: '🌐 日本語',
     kpiRescue: '🔴 24h Rescue',
     kpiUncredited: '🟠 Live · Uncredited',
     kpiCredited: '🟢 Live · Credited',
@@ -87,9 +88,56 @@ const I18N = {
     },
     unitChannels: 'ch',
     footerRight: '100% local direct to Twitch · Mobile & Web auto-synced · Zero telemetry',
+    footerRate: '⭐ Rate Extension',
     notScanned: 'Not scanned yet',
     historyGranted: '✓ History Permission Granted',
     historyGrantBtn: '🔓 Enable History Scan (Unfollowed)',
+  },
+  ja: {
+    btnFullScan: '🔍 全チャンネルスキャン',
+    btnQuickRefresh: '🔄 更新',
+    btnAddManual: '➕ 未フォロー追加',
+    btnOpenTab: '↗ 全画面タブ',
+    btnLangToggle: '🌐 繁中',
+    kpiRescue: '🔴 24時間復旧待ち',
+    kpiUncredited: '🟠 配信中・未加算',
+    kpiCredited: '🟢 配信中・加算済',
+    kpiTotal: '🔥 追跡ストリーク数',
+    searchPlaceholder: '配信者名・ID・ゲーム名で検索...',
+    tabs: {
+      all: 'すべて',
+      rescue: '🔴 復旧',
+      uncredited: '🟠 未加算',
+      credited: '🟢 加算済',
+      offline: '⚪ オフライン',
+      subscribed: '⭐ サブスク',
+      unfollowed: '👻 未フォロー',
+      pinned: '📌 ピン留め',
+      hidden: '🚫 非表示',
+    },
+    zones: {
+      rescue: '🔴 24時間復旧カウントダウン（最優先）',
+      uncredited: '🟠 配信中・今回まだ未加算',
+      credited: '🟢 配信中・今回加算済み',
+      offline: '⚪ オフライン追跡リスト',
+      subscribed: '⭐ サブスク中のチャンネル',
+      unfollowed: '👻 未フォロー（ストリークあり）',
+      pinned: '📌 ピン留めチャンネル',
+      hidden: '🚫 非表示チャンネル',
+    },
+    badges: {
+      rescue: '要復旧',
+      uncredited: '未加算',
+      credited: '加算済 ✓',
+      unfollowed: '未フォロー',
+      open: '📺 タブ表示中',
+    },
+    unitChannels: '件',
+    footerRight: '100% ローカル処理・Twitch直結・スマホアプリ自動同期',
+    footerRate: '⭐ ストアで評価',
+    notScanned: '未スキャン',
+    historyGranted: '✓ 履歴スキャン許可済み',
+    historyGrantBtn: '🔓 履歴から未フォロー検出を許可',
   },
 };
 
@@ -160,7 +208,9 @@ const els = {
 };
 
 function getLang() {
-  return appState.settings?.language === 'en' ? 'en' : 'zh-TW';
+  const l = appState.settings?.language;
+  if (l === 'en' || l === 'ja' || l === 'zh-TW') return l;
+  return 'en';
 }
 
 function t() {
@@ -177,10 +227,15 @@ function escapeHtml(str) {
 
 function formatPoints(num) {
   if (typeof num !== 'number' || !Number.isFinite(num)) return '';
-  if (getLang() === 'en') {
+  const lang = getLang();
+  if (lang === 'en') {
     if (num >= 1000000) return `${(num / 1000000).toFixed(2)}M`;
     if (num >= 1000) return `${(num / 1000).toFixed(1)}K`;
     return String(num);
+  }
+  if (lang === 'ja') {
+    if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+    return num.toLocaleString('ja-JP');
   }
   if (num >= 10000) return `${(num / 10000).toFixed(1)}萬`;
   return num.toLocaleString('zh-TW');
@@ -191,10 +246,16 @@ function formatFollowAge(isoStr) {
   const ms = Date.parse(isoStr);
   if (!Number.isFinite(ms)) return '';
   const days = Math.max(0, Math.floor((Date.now() - ms) / 86400000));
-  if (getLang() === 'en') {
+  const lang = getLang();
+  if (lang === 'en') {
     if (days >= 365) return `Followed ${(days / 365).toFixed(1)}y`;
     if (days >= 30) return `Followed ${Math.floor(days / 30)}mo`;
     return `Followed ${days}d`;
+  }
+  if (lang === 'ja') {
+    if (days >= 365) return `フォロー ${(days / 365).toFixed(1)}年`;
+    if (days >= 30) return `フォロー ${Math.floor(days / 30)}ヶ月`;
+    return `フォロー ${days}日`;
   }
   if (days >= 365) return `追隨 ${(days / 365).toFixed(1)} 年`;
   if (days >= 30) return `追隨 ${Math.floor(days / 30)} 個月`;
@@ -202,11 +263,12 @@ function formatFollowAge(isoStr) {
 }
 
 function formatRelativeTime(isoStr) {
-  if (!isoStr) return getLang() === 'en' ? 'Unknown' : '未知';
+  const lang = getLang();
+  if (!isoStr) return lang === 'en' ? 'Unknown' : lang === 'ja' ? '不明' : '未知';
   const ms = Date.parse(isoStr);
-  if (!Number.isFinite(ms)) return getLang() === 'en' ? 'Unknown' : '未知';
+  if (!Number.isFinite(ms)) return lang === 'en' ? 'Unknown' : lang === 'ja' ? '不明' : '未知';
   const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
-  if (getLang() === 'en') {
+  if (lang === 'en') {
     if (diffSec < 60) return 'just now';
     const m = Math.floor(diffSec / 60);
     if (m < 60) return `${m}m ago`;
@@ -214,6 +276,15 @@ function formatRelativeTime(isoStr) {
     if (h < 24) return `${h}h ago`;
     const d = Math.floor(h / 24);
     return d < 30 ? `${d}d ago` : `${Math.floor(d / 7)}w ago`;
+  }
+  if (lang === 'ja') {
+    if (diffSec < 60) return 'たった今';
+    const m = Math.floor(diffSec / 60);
+    if (m < 60) return `${m}分前`;
+    const h = Math.floor(m / 60);
+    if (h < 24) return `${h}時間前`;
+    const d = Math.floor(h / 24);
+    return d < 30 ? `${d}日前` : `${Math.floor(d / 7)}週間前`;
   }
   if (diffSec < 60) return '剛剛';
   const diffMin = Math.floor(diffSec / 60);
@@ -229,7 +300,8 @@ function formatClock(isoStr) {
   if (!isoStr) return '';
   const d = new Date(isoStr);
   if (Number.isNaN(d.getTime())) return '';
-  return d.toLocaleTimeString(getLang() === 'en' ? 'en-US' : 'zh-TW', {
+  const locale = getLang() === 'en' ? 'en-US' : getLang() === 'ja' ? 'ja-JP' : 'zh-TW';
+  return d.toLocaleTimeString(locale, {
     hour: '2-digit',
     minute: '2-digit',
     hour12: false,
@@ -243,8 +315,12 @@ function formatLiveDuration(startedIso) {
   const totalMin = Math.max(0, Math.floor((Date.now() - ms) / 60000));
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  if (getLang() === 'en') {
+  const lang = getLang();
+  if (lang === 'en') {
     return { minutes: totalMin, text: h > 0 ? `Live ${h}h ${m}m` : `Live ${m}m` };
+  }
+  if (lang === 'ja') {
+    return { minutes: totalMin, text: h > 0 ? `配信 ${h}時間${m}分` : `配信 ${m}分` };
   }
   return {
     minutes: totalMin,
@@ -253,15 +329,19 @@ function formatLiveDuration(startedIso) {
 }
 
 function formatCountdown(deadlineIso) {
-  if (!deadlineIso) return getLang() === 'en' ? '24h window' : '24 小時內有效';
+  const lang = getLang();
+  const fallback = lang === 'en' ? '24h window' : lang === 'ja' ? '24時間以内' : '24 小時內有效';
+  if (!deadlineIso) return fallback;
   const ms = Date.parse(deadlineIso) - Date.now();
-  if (!Number.isFinite(ms)) return getLang() === 'en' ? '24h window' : '24 小時內有效';
-  if (ms <= 0) return getLang() === 'en' ? 'Expired' : '已過期';
+  if (!Number.isFinite(ms)) return fallback;
+  if (ms <= 0) return lang === 'en' ? 'Expired' : lang === 'ja' ? '期限切れ' : '已過期';
   const totalSec = Math.floor(ms / 1000);
   const h = String(Math.floor(totalSec / 3600)).padStart(2, '0');
   const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
   const s = String(totalSec % 60).padStart(2, '0');
-  return getLang() === 'en' ? `${h}:${m}:${s} left` : `剩 ${h}:${m}:${s}`;
+  if (lang === 'en') return `${h}:${m}:${s} left`;
+  if (lang === 'ja') return `残り ${h}:${m}:${s}`;
+  return `剩 ${h}:${m}:${s}`;
 }
 
 function classifyChannel(ch, nowMs) {
@@ -311,8 +391,16 @@ function applyStaticI18n() {
     if (dict.tabs[key]) btn.textContent = dict.tabs[key];
   });
 
-  const footerRight = document.querySelector('.footer span:last-child');
-  if (footerRight) footerRight.textContent = dict.footerRight;
+  const footerPrivacyNote = document.getElementById('footerPrivacyNote');
+  if (footerPrivacyNote) footerPrivacyNote.textContent = dict.footerRight;
+  const footerRateLink = document.getElementById('footerRateLink');
+  if (footerRateLink) {
+    footerRateLink.textContent = dict.footerRate;
+    const isEdge = navigator.userAgent.includes('Edg/');
+    footerRateLink.href = isEdge
+      ? 'https://microsoftedge.microsoft.com/addons/detail/twitch-streak-radar/fdnakjjldhmpadjmholhkeilngfnjjhf'
+      : 'https://chromewebstore.google.com/detail/twitch-streak-radar/gfohggklbhljhpmgcafgdhjfidacnnlb/reviews';
+  }
 
   if (appState.hasHistoryPermission) {
     els.btnGrantHistory.textContent = dict.historyGranted;
@@ -802,7 +890,9 @@ els.btnOpenTab.addEventListener('click', () => {
 });
 
 els.btnToggleLang.addEventListener('click', async () => {
-  const nextLang = getLang() === 'en' ? 'zh-TW' : 'en';
+  const order = ['zh-TW', 'en', 'ja'];
+  const idx = order.indexOf(getLang());
+  const nextLang = order[(idx + 1) % order.length];
   await chrome.runtime.sendMessage({
     type: 'UPDATE_SETTINGS',
     payload: { language: nextLang },
