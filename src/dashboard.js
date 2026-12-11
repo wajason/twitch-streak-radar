@@ -500,6 +500,7 @@ function renderCard(ch, zone) {
       <button class="btn btn-sm btn-rescue" data-action="open-url" data-url="https://www.twitch.tv/${encodeURIComponent(ch.login)}/clips?filter=clips&range=24hr">${en ? '✂️ Clip (5s)' : '✂️ 剪輯(5秒)'}</button>
       <button class="btn btn-sm btn-secondary" data-action="open-url" data-url="https://www.twitch.tv/${encodeURIComponent(ch.login)}/videos?filter=archives&sort=time">${en ? '🎞️ VOD (5m)' : '🎞️ VOD(5分)'}</button>
       ${ch.isLive ? `<button class="btn btn-sm btn-primary" data-action="open-channel" data-login="${escapeHtml(ch.login)}">${en ? '▶ Live' : '▶ 直播間'}</button>` : ''}
+      <button class="btn btn-sm btn-ghost" data-action="mark-rescued" data-id="${escapeHtml(ch.id)}" data-deadline="${escapeHtml(deadline || '')}" title="${en ? 'Dismiss if already saved' : '若已救回可手動移除'}">${en ? '✓ Saved' : '✓ 已救回'}</button>
     `;
   } else if (zone === 'uncredited') {
     statusBadge = `<span class="badge badge-uncredited">${dict.badges.uncredited}</span>`;
@@ -946,6 +947,23 @@ els.mainContent.addEventListener('click', async (e) => {
       type: 'FOCUS_OR_OPEN_TAB',
       payload: { url: btn.dataset.url },
     });
+  } else if (action === 'mark-rescued') {
+    const id = btn.dataset.id;
+    const dl = btn.dataset.deadline || new Date().toISOString();
+    await chrome.runtime.sendMessage({
+      type: 'UPDATE_CHANNEL_PREF',
+      payload: {
+        channelId: id,
+        patch: {
+          rescuedDeadline: dl,
+          notifRecoveryDeadline: null,
+          notifBrokenAt: null,
+          expiresAt: null,
+          state: 'ACTIVE',
+        },
+      },
+    });
+    await loadState();
   } else if (action === 'toggle-pin') {
     const id = btn.dataset.id;
     const ch = appState.channels[id];

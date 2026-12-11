@@ -417,6 +417,8 @@ async function runScan(mode = 'quick') {
         creditedStreamId = ch.streamId;
       }
 
+      // 若 Twitch 伺服器已確認回到 ACTIVE（包含看剪輯 5 秒 / VOD 5 分鐘救回成功），立即清除舊的中斷通知與倒數殘留
+      const isServerActive = parsed.state === 'ACTIVE';
       nextChannels[chId] = {
         ...ch,
         streakCount: parsed.streakCount,
@@ -425,8 +427,11 @@ async function runScan(mode = 'quick') {
         shareStatus: parsed.shareStatus,
         threshold: parsed.threshold,
         bonusPoints: parsed.bonusPoints,
-        missedStreams: parsed.missedStreams,
-        expiresAt: parsed.expiresAt,
+        missedStreams: isServerActive ? 0 : parsed.missedStreams,
+        expiresAt: isServerActive ? null : parsed.expiresAt,
+        notifRecoveryDeadline: isServerActive ? null : ch.notifRecoveryDeadline || null,
+        notifBrokenAt: isServerActive ? null : ch.notifBrokenAt || null,
+        rescuedDeadline: isServerActive ? null : ch.rescuedDeadline || null,
         channelPoints:
           typeof parsed.channelPoints === 'number'
             ? parsed.channelPoints
@@ -725,6 +730,7 @@ async function handlePassiveStreaks(payload) {
     if (!targetId) continue;
 
     const prev = channels[targetId];
+    const isServerActive = parsed.state === 'ACTIVE';
     channels[targetId] = {
       ...prev,
       streakCount: parsed.streakCount,
@@ -733,8 +739,11 @@ async function handlePassiveStreaks(payload) {
       shareStatus: parsed.shareStatus,
       threshold: parsed.threshold ?? prev.threshold,
       bonusPoints: parsed.bonusPoints ?? prev.bonusPoints,
-      missedStreams: parsed.missedStreams ?? prev.missedStreams,
-      expiresAt: parsed.expiresAt ?? prev.expiresAt,
+      missedStreams: isServerActive ? 0 : (parsed.missedStreams ?? prev.missedStreams),
+      expiresAt: isServerActive ? null : (parsed.expiresAt ?? prev.expiresAt),
+      notifRecoveryDeadline: isServerActive ? null : prev.notifRecoveryDeadline || null,
+      notifBrokenAt: isServerActive ? null : prev.notifBrokenAt || null,
+      rescuedDeadline: isServerActive ? null : prev.rescuedDeadline || null,
       lastCheckedAt: new Date().toISOString(),
     };
     changed = true;

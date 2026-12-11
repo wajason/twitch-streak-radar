@@ -765,20 +765,50 @@ export function computeIsCreditedThisStream(channel) {
  * 判斷頻道是否處於 24h 急救狀態
  */
 export function computeIsSuspended(channel, nowMs = Date.now()) {
+  const deadlineStr = channel.expiresAt || channel.notifRecoveryDeadline || null;
+  const deadlineMs = deadlineStr ? Date.parse(deadlineStr) : NaN;
+
+  // 若使用者手動標記「已救回」且仍在同一個補救期限內，直接視為已解決
+  if (channel.rescuedDeadline && deadlineStr && channel.rescuedDeadline === deadlineStr) {
+    return false;
+  }
+
+  // 1) Twitch 伺服器明確回報 SUSPENDED / ELIGIBLE_FOR_RECOVERY
   if (channel.state === 'SUSPENDED' || channel.state === 'ELIGIBLE_FOR_RECOVERY') {
     if (channel.expiresAt) {
       return Date.parse(channel.expiresAt) > nowMs;
     }
     return true;
   }
-  if (channel.expiresAt && Date.parse(channel.expiresAt) > nowMs && channel.missedStreams > 0) {
+
+  // 2) 若 Twitch 伺服器已回報為 ACTIVE（例如看剪輯 5 秒／VOD 5 分鐘救回成功），
+  //    注意救回操作不會更新 achievementTimestamp，因此以伺服器 ACTIVE 狀態為最高優先權！
+  if (channel.state === 'ACTIVE') {
+    const checkedMs = channel.lastCheckedAt ? Date.parse(channel.lastCheckedAt) : 0;
+    const brokenMs = channel.notifBrokenAt ? Date.parse(channel.notifBrokenAt) : 0;
+    // 只要最近一次向伺服器確認 ACTIVE 的時間晚於中斷通知時間，就代表已經救回成功
+    if (!brokenMs || checkedMs >= brokenMs) {
+      return false;
+    }
+  }
+
+  // 3) 若伺服器狀態尚未明確為 ACTIVE，但仍有未過期之 expiresAt 且有漏場
+  if (
+    channel.state !== 'ACTIVE' &&
+    channel.expiresAt &&
+    Date.parse(channel.expiresAt) > nowMs &&
+    channel.missedStreams > 0
+  ) {
     return true;
   }
+
+  // 4) 僅從站內通知攔截到中斷、且尚未被伺服器 ACTIVE 覆寫時
   if (channel.notifRecoveryDeadline && Date.parse(channel.notifRecoveryDeadline) > nowMs) {
     const achievedMs = channel.lastAchievedAt ? Date.parse(channel.lastAchievedAt) : 0;
     const brokenMs = channel.notifBrokenAt ? Date.parse(channel.notifBrokenAt) : 0;
     if (achievedMs > brokenMs) return false;
     return true;
   }
+
   return false;
 }
